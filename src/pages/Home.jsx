@@ -1,11 +1,33 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import NetworkAnimation from '../components/NetworkAnimation'
-import { motion } from 'framer-motion'
+import AutomationFlow from '../components/AutomationFlow'
+import AutomationShowcase from '../components/AutomationShowcase'
+import CapabilityMarquee from '../components/CapabilityMarquee'
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 const Home = () => {
   const [currentWord, setCurrentWord] = useState(0)
-  const words = ['Technology', 'Business', 'Success']
+  const words = ['AI & ML', 'Automation', 'Intelligence']
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 22 })
+  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 22 })
+  const heroRotateY = useTransform(smoothX, [-0.5, 0.5], [-4, 4])
+  const heroRotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4])
+  const glowX = useTransform(smoothX, [-0.5, 0.5], [-90, 90])
+  const glowY = useTransform(smoothY, [-0.5, 0.5], [-60, 60])
+
+  const handleHeroPointerMove = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect()
+    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5)
+    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5)
+  }
+
+  const resetHeroPointer = () => {
+    pointerX.set(0)
+    pointerY.set(0)
+  }
 
   // Animation variants for Framer Motion
   const containerVariants = {
@@ -76,142 +98,137 @@ const Home = () => {
 
   const features = [
     {
-      icon: '🚀',
-      title: 'Innovation First',
-      description: 'We leverage cutting-edge technology to deliver innovative solutions that drive your business forward.'
+      icon: '🤖',
+      title: 'AI-First Approach',
+      description: 'We design and deploy production-grade AI/ML systems — from custom models to end-to-end automation pipelines.'
     },
     {
-      icon: '💡',
-      title: 'Creative Solutions',
-      description: 'Our team combines creativity with technical expertise to solve complex business challenges.'
+      icon: '⚙️',
+      title: 'Business Automation',
+      description: 'Call AI Agents, customer support, SEO, digital marketing, email campaigns, and workflows — automated to scale with your team.'
     },
     {
-      icon: '⚡',
-      title: 'Fast Delivery',
-      description: 'We pride ourselves on delivering high-quality results within agreed timelines.'
+      icon: '🧠',
+      title: 'Models & Datasets',
+      description: 'We build, train, and fine-tune models, and deliver high-quality hands-on datasets for LLM and ML training.'
     },
     {
-      icon: '🎯',
-      title: 'Goal Oriented',
-      description: 'Every project is aligned with your business objectives to ensure maximum impact.'
+      icon: '📱',
+      title: 'Web & App Delivery',
+      description: 'Full-stack web and mobile apps that bring your AI products and automated workflows to real users.'
     }
   ]
 
   const stats = [
-    { number: '150+', label: 'Projects Completed' },
-    { number: '50+', label: 'Happy Clients' },
-    { number: '5+', label: 'Years Experience' },
+    { number: '150+', label: 'AI & Digital Projects' },
+    { number: '50+', label: 'Clients Worldwide' },
+    { number: '5+', label: 'Years in AI & Tech' },
     { number: '24/7', label: 'Support Available' }
   ]
 
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative bg-black text-gray-900 overflow-hidden min-h-screen flex items-center">
+      <section
+        className="relative bg-black text-gray-900 overflow-hidden min-h-screen flex items-center"
+        onMouseMove={handleHeroPointerMove}
+        onMouseLeave={resetHeroPointer}
+      >
         {/* Network Animation Background */}
         <div className="absolute inset-0 overflow-hidden">
           <NetworkAnimation />
         </div>
+        <motion.div
+          style={{ x: glowX, y: glowY }}
+          className="pointer-events-none absolute left-[58%] top-[18%] h-80 w-80 rounded-full bg-cyan-500/15 blur-3xl"
+        />
+        <motion.div
+          style={{ x: glowX, y: glowY }}
+          className="pointer-events-none absolute bottom-[8%] left-[12%] h-64 w-64 rounded-full bg-violet-500/10 blur-3xl"
+        />
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-32 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <div className="text-center lg:text-left space-y-6 lg:space-y-8">
               <div className="space-y-4">
-                <div className="inline-block">
-                  <span className="bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text text-sm sm:text-base font-semibold tracking-wide uppercase">
-                    Digital Innovation
+                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-2 backdrop-blur-sm">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400"></span>
+                  </span>
+                  <span className="bg-gradient-to-r from-cyan-300 to-blue-400 text-transparent bg-clip-text text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase">
+                    AI / ML & Automation
                   </span>
                 </div>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                  <span className="block text-white">Bridging the Gap Between</span>
-                  <span className="block text-red-600 mt-2 transition-all duration-500 ease-in-out animate-pulse">
+                  <span className="block text-white">Building the Future with</span>
+                  <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 text-transparent bg-clip-text mt-2 transition-all duration-500 ease-in-out">
                     {words[currentWord]}
                   </span>
                 </h1>
               </div>
               
               <p className="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Transforming ideas into digital reality with innovative solutions that drive business growth and success in the modern world.
+                MashGen delivers AI/ML projects, intelligent automation, web & app development, custom model training, and curated datasets for LLMs — so your business can move faster with smarter systems.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 lg:gap-6 justify-center lg:justify-start pt-4">
                 <Link
                   to="/services"
-                  className="group relative bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg overflow-hidden hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300"
+                  className="button-shine group relative bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/30 transition-all duration-300"
                 >
                   <span className="relative z-10">Explore Services</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </Link>
                 <Link
-                  to="/portfolio"
-                  className="group relative border-2 border-cyan-400 text-cyan-400 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-cyan-400 hover:text-black transition-all duration-300"
+                  to="/contact"
+                  className="group relative border border-cyan-400/70 bg-cyan-400/5 backdrop-blur-sm text-cyan-300 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:-translate-y-1 hover:bg-cyan-400 hover:text-slate-950 hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300"
                 >
-                  <span className="relative z-10">View Portfolio</span>
+                  <span className="relative z-10">Get In Touch</span>
                 </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2 text-xs font-medium text-slate-400 lg:justify-start sm:text-sm">
+                <span className="flex items-center gap-2">
+                  <span className="text-emerald-400">✓</span>
+                  Built around your workflow
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="text-emerald-400">✓</span>
+                  Production-ready delivery
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="text-emerald-400">✓</span>
+                  Ongoing optimization
+                </span>
               </div>
             </div>
             
-            <div className="relative mt-8 lg:mt-0">
-              <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
-                {/* Enhanced Beautiful Card Design */}
-                <div className="relative">
-                  {/* Main Card with Enhanced Gradient */}
-                  <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-purple-700 rounded-3xl p-8 shadow-2xl text-white relative overflow-hidden group hover:shadow-3xl transition-all duration-500">
-                    {/* Enhanced Background Pattern */}
-                    <div className="absolute inset-0 opacity-10">
-                      <div className="absolute top-4 right-4 w-20 h-20 bg-white rounded-full animate-pulse"></div>
-                      <div className="absolute bottom-4 left-4 w-16 h-16 bg-white rounded-full animate-pulse animation-delay-1000"></div>
-                      <div className="absolute top-1/2 left-1/2 w-24 h-24 bg-white/50 rounded-full animate-pulse animation-delay-2000"></div>
-                    </div>
-                    
-                    {/* Glowing Border Effect */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-purple-400/20 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    
-                    {/* Content */}
-                    <div className="relative z-10 text-center">
-                      <div className="text-5xl mb-4 animate-pulse hover:scale-110 transition-transform duration-300 cursor-pointer">💻</div>
-                      <div className="text-2xl font-bold mb-2 group-hover:scale-105 transition-transform duration-300">5+ Years</div>
-                      <div className="text-lg text-blue-100 group-hover:text-white transition-colors duration-300">of Excellence</div>
-                    </div>
-                  </div>
-                  
-                  {/* Enhanced Yellow Accent Card */}
-                  <div className="absolute -bottom-6 -left-6 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-2xl p-6 shadow-xl transform rotate-6 hover:rotate-3 hover:scale-105 transition-all duration-300 group">
-                    <div className="text-center">
-                      <div className="text-3xl mb-2 animate-pulse group-hover:scale-110 transition-transform duration-300">🎯</div>
-                      <div className="text-black font-bold text-sm">Mission Driven</div>
-                    </div>
-                    {/* Glow effect */}
-                    <div className="absolute inset-0 bg-yellow-300/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
-                  </div>
-                  
-                  {/* Small Accent Cards - Positioned ON the main card */}
-                  <div className="absolute top-4 right-4 bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-3 shadow-lg transform rotate-12 hover:rotate-6 hover:scale-110 transition-all duration-300 group">
-                    <div className="text-white text-xl animate-pulse group-hover:scale-125 transition-transform duration-300">🚀</div>
-                    <div className="absolute inset-0 bg-red-400/30 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
-                  </div>
-                  
-                  <div className="absolute bottom-4 right-4 bg-gradient-to-br from-cyan-400 to-cyan-500 rounded-lg p-3 shadow-lg hover:scale-110 transition-all duration-300 group">
-                    <div className="text-white text-lg animate-pulse group-hover:scale-125 transition-transform duration-300">⚡</div>
-                    <div className="absolute inset-0 bg-cyan-300/30 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
-                  </div>
-                </div>
-                
-              </div>
-            </div>
+            <motion.div
+              style={{
+                rotateX: heroRotateX,
+                rotateY: heroRotateY,
+                transformPerspective: 1200
+              }}
+              className="relative mt-10 pb-8 lg:mt-0 lg:pb-0"
+            >
+              <AutomationFlow />
+            </motion.div>
           </div>
         </div>
         
         {/* Enhanced Wave */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
-            <path d="M0 120L1440 120L1440 0C1440 0 1140 60 720 60C300 60 0 0 0 0L0 120Z" fill="rgb(255, 255, 255)"/>
+            <path d="M0 120L1440 120L1440 0C1440 0 1140 60 720 60C300 60 0 0 0 0L0 120Z" fill="#071426"/>
           </svg>
         </div>
       </section>
 
+      <CapabilityMarquee />
+
       {/* Features Section */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-white">
+      <section className="dark-brand-section ambient-section py-16 sm:py-20 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16 lg:mb-20">
             <div className="inline-block mb-4">
@@ -223,7 +240,7 @@ const Home = () => {
               Why Choose <span className="bg-gradient-to-r from-cyan-500 to-blue-600 text-transparent bg-clip-text">MashGen</span>?
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We combine expertise, innovation, and dedication to deliver exceptional results that exceed expectations and drive real business growth.
+              From training models and shipping datasets to Call AI Agents, support, marketing, and SEO automation — we turn AI into measurable business outcomes.
             </p>
           </div>
           
@@ -237,7 +254,7 @@ const Home = () => {
             {features.map((feature, index) => (
               <motion.div 
                 key={index} 
-                className="group relative bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl border border-gray-200 hover:border-cyan-300 transition-all duration-300"
+                className="premium-card group relative bg-white/90 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-cyan-500/10 border border-gray-200 hover:border-cyan-300 transition-all duration-300"
                 variants={index % 2 === 0 ? slideLeftVariants : slideRightVariants}
                 whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
               >
@@ -261,19 +278,21 @@ const Home = () => {
         </div>
       </section>
 
+      <AutomationShowcase />
+
       {/* Stats Section */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-blue-600 via-purple-700 to-indigo-800 text-white relative overflow-hidden">
+      <section className="animated-gradient py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-blue-600 via-purple-700 to-indigo-800 text-white relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/5 to-transparent"></div>
-          <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-yellow-400 rounded-full filter blur-3xl opacity-20"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-40 h-40 bg-purple-400 rounded-full filter blur-3xl opacity-20"></div>
+          <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-cyan-400 rounded-full filter blur-3xl opacity-20"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-40 h-40 bg-violet-400 rounded-full filter blur-3xl opacity-20"></div>
         </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16 lg:mb-20">
             <div className="inline-block mb-4">
-              <span className="bg-gradient-to-r from-yellow-400 to-orange-500 text-transparent bg-clip-text text-sm sm:text-base font-semibold tracking-wide uppercase">
+              <span className="bg-gradient-to-r from-cyan-300 to-violet-300 text-transparent bg-clip-text text-sm sm:text-base font-semibold tracking-wide uppercase">
                 Our Achievements
               </span>
             </div>
@@ -297,7 +316,7 @@ const Home = () => {
                 variants={scaleVariants}
                 whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
               >
-                <div className="text-3xl sm:text-4xl lg:text-6xl font-bold bg-gradient-to-r from-yellow-400 to-orange-500 text-transparent bg-clip-text mb-2 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className="text-3xl sm:text-4xl lg:text-6xl font-bold bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-300 text-transparent bg-clip-text mb-2 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
                   {stat.number}
                 </div>
                 <div className="text-sm sm:text-base lg:text-lg text-blue-100 font-medium group-hover:text-white transition-colors duration-300">
@@ -310,7 +329,7 @@ const Home = () => {
       </section>
 
       {/* Services Preview */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-white to-gray-50 relative overflow-hidden">
+      <section className="dark-brand-section ambient-section py-16 sm:py-20 lg:py-24 relative overflow-hidden">
         {/* Background Elements */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-10 left-10 w-20 h-20 bg-blue-500 rounded-full filter blur-xl"></div>
@@ -328,7 +347,7 @@ const Home = () => {
               Our Core <span className="bg-gradient-to-r from-blue-600 to-purple-600 text-transparent bg-clip-text">Services</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              From web development to digital marketing, we offer comprehensive solutions designed to accelerate your business growth.
+              AI/ML engineering, intelligent automation, model training, LLM datasets, and full-stack web & app development — under one roof.
             </p>
           </div>
           
@@ -344,9 +363,9 @@ const Home = () => {
               <div className="relative bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 p-6 sm:p-8 rounded-3xl text-white h-64 sm:h-72 flex flex-col justify-between transform group-hover:scale-105 group-hover:rotate-1 transition-all duration-500 shadow-xl group-hover:shadow-2xl overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className="relative z-10">
-                  <div className="text-4xl sm:text-5xl mb-4 sm:mb-6 transform group-hover:scale-110 transition-transform duration-300">🌐</div>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Web Development</h3>
-                  <p className="text-sm sm:text-base text-blue-100 leading-relaxed">Modern, responsive websites built with cutting-edge technologies and best practices.</p>
+                  <div className="text-4xl sm:text-5xl mb-4 sm:mb-6 transform group-hover:scale-110 transition-transform duration-300">🤖</div>
+                  <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">AI / ML Projects</h3>
+                  <p className="text-sm sm:text-base text-blue-100 leading-relaxed">Custom models, ML pipelines, and intelligent systems tailored to your business problems.</p>
                 </div>
                 <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-white/10 rounded-full filter blur-xl"></div>
               </div>
@@ -355,12 +374,12 @@ const Home = () => {
             
             <motion.div variants={itemVariants}>
               <Link to="/services" className="group cursor-pointer block">
-              <div className="relative bg-gradient-to-br from-green-500 via-teal-500 to-blue-500 p-6 sm:p-8 rounded-3xl text-white h-64 sm:h-72 flex flex-col justify-between transform group-hover:scale-105 group-hover:-rotate-1 transition-all duration-500 shadow-xl group-hover:shadow-2xl overflow-hidden">
+              <div className="relative bg-gradient-to-br from-cyan-400 via-cyan-500 to-blue-600 p-6 sm:p-8 rounded-3xl text-white h-64 sm:h-72 flex flex-col justify-between transform group-hover:scale-105 group-hover:-rotate-1 transition-all duration-500 shadow-xl group-hover:shadow-2xl overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className="relative z-10">
-                  <div className="text-4xl sm:text-5xl mb-4 sm:mb-6 transform group-hover:scale-110 transition-transform duration-300">📱</div>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Mobile Apps</h3>
-                  <p className="text-sm sm:text-base text-green-100 leading-relaxed">Native and cross-platform mobile applications for iOS and Android platforms.</p>
+                  <div className="text-4xl sm:text-5xl mb-4 sm:mb-6 transform group-hover:scale-110 transition-transform duration-300">⚙️</div>
+                  <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">AI Automation</h3>
+                  <p className="text-sm sm:text-base text-cyan-50 leading-relaxed">Call AI Agents, customer support, SEO, digital & email marketing, and process automation — powered by AI.</p>
                 </div>
                 <div className="absolute -top-4 -left-4 w-20 h-20 bg-white/10 rounded-full filter blur-xl"></div>
               </div>
@@ -369,12 +388,12 @@ const Home = () => {
             
             <motion.div variants={slideRightVariants} className="md:col-span-2 lg:col-span-1">
               <Link to="/services" className="group cursor-pointer block">
-              <div className="relative bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 p-6 sm:p-8 rounded-3xl text-white h-64 sm:h-72 flex flex-col justify-between transform group-hover:scale-105 group-hover:rotate-1 transition-all duration-500 shadow-xl group-hover:shadow-2xl overflow-hidden">
+              <div className="relative bg-gradient-to-br from-violet-500 via-indigo-600 to-blue-700 p-6 sm:p-8 rounded-3xl text-white h-64 sm:h-72 flex flex-col justify-between transform group-hover:scale-105 group-hover:rotate-1 transition-all duration-500 shadow-xl group-hover:shadow-2xl overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className="relative z-10">
-                  <div className="text-4xl sm:text-5xl mb-4 sm:mb-6 transform group-hover:scale-110 transition-transform duration-300">📊</div>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Digital Marketing</h3>
-                  <p className="text-sm sm:text-base text-orange-100 leading-relaxed">Comprehensive digital marketing strategies to grow your online presence and reach.</p>
+                  <div className="text-4xl sm:text-5xl mb-4 sm:mb-6 transform group-hover:scale-110 transition-transform duration-300">🧠</div>
+                  <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">Models & Datasets</h3>
+                  <p className="text-sm sm:text-base text-violet-100 leading-relaxed">Build and train models plus hands-on, production-ready datasets for LLM and ML training.</p>
                 </div>
                 <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/10 rounded-full filter blur-xl"></div>
               </div>
@@ -398,7 +417,7 @@ const Home = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 text-white relative overflow-hidden">
+      <section className="animated-gradient py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 text-white relative overflow-hidden">
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-600/20 to-purple-600/20"></div>
@@ -409,20 +428,20 @@ const Home = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-4xl mx-auto">
             <div className="inline-block mb-4 sm:mb-6">
-              <span className="bg-gradient-to-r from-yellow-400 to-orange-500 text-transparent bg-clip-text text-sm sm:text-base font-semibold tracking-wide uppercase">
+              <span className="bg-gradient-to-r from-cyan-300 to-violet-300 text-transparent bg-clip-text text-sm sm:text-base font-semibold tracking-wide uppercase">
                 Let's Work Together
               </span>
             </div>
             
             <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold mb-6 sm:mb-8 leading-tight">
               Ready to Start Your 
-              <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text">
+              <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 text-transparent bg-clip-text">
                 Next Project?
               </span>
             </h2>
             
             <p className="text-lg sm:text-xl lg:text-2xl text-gray-300 mb-8 sm:mb-12 max-w-3xl mx-auto leading-relaxed">
-              Let's discuss how we can help transform your business with our innovative solutions, expert team, and proven track record of success.
+              Whether you need Call AI Agents, AI automation, a custom model, LLM training data, or a full web/app build — let's map the right solution for your goals.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
@@ -440,13 +459,13 @@ const Home = () => {
               </Link>
               
               <Link
-                to="/portfolio"
+                to="/services"
                 className="group relative border-2 border-white/30 backdrop-blur-sm text-white px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-base sm:text-lg hover:bg-white/10 transform hover:scale-105 transition-all duration-300 shadow-xl w-full sm:w-auto"
               >
                 <span className="relative z-10 flex items-center justify-center">
-                  View Our Work
+                  Explore Services
                   <svg className="ml-2 w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
@@ -455,13 +474,43 @@ const Home = () => {
             
             {/* Trust Indicators */}
             <div className="mt-12 sm:mt-16 pt-8 sm:pt-12 border-t border-white/20">
-              <p className="text-sm sm:text-base text-gray-400 mb-4">Trusted by 50+ companies worldwide</p>
-              <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 opacity-60">
-                <div className="text-2xl sm:text-3xl">🏢</div>
-                <div className="text-2xl sm:text-3xl">🚀</div>
-                <div className="text-2xl sm:text-3xl">💼</div>
-                <div className="text-2xl sm:text-3xl">🌟</div>
-                <div className="text-2xl sm:text-3xl">⚡</div>
+              <p className="text-sm sm:text-base text-gray-400 mb-6">Trusted by 50+ teams building with AI</p>
+              <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-14">
+                <img
+                  src="/turing-logo.svg"
+                  alt="Turing"
+                  className="h-7 sm:h-9 w-auto max-w-32 object-contain opacity-75 hover:opacity-100 transition-opacity"
+                />
+                <img
+                  src="/micro1-logo.svg"
+                  alt="micro1"
+                  className="h-7 sm:h-9 w-auto max-w-32 object-contain brightness-0 invert opacity-75 hover:opacity-100 transition-opacity"
+                />
+                <img
+                  src="/mercor-logo.png"
+                  alt="Mercor"
+                  className="h-8 sm:h-10 w-auto max-w-36 object-contain opacity-80 hover:opacity-100 transition-opacity"
+                />
+                <img
+                  src="/scale-ai-logo.svg"
+                  alt="Scale AI"
+                  className="h-7 sm:h-9 w-auto max-w-32 object-contain brightness-0 invert opacity-75 hover:opacity-100 transition-opacity"
+                />
+                <img
+                  src="/surge-ai-logo.svg"
+                  alt="Surge AI"
+                  className="h-7 sm:h-9 w-auto max-w-32 object-contain opacity-75 hover:opacity-100 transition-opacity"
+                />
+                <img
+                  src="/appen-logo.svg"
+                  alt="Appen"
+                  className="h-7 sm:h-9 w-auto max-w-32 object-contain opacity-75 hover:opacity-100 transition-opacity"
+                />
+                <img
+                  src="/toloka-logo.svg"
+                  alt="Toloka"
+                  className="h-7 sm:h-9 w-auto max-w-32 object-contain opacity-75 hover:opacity-100 transition-opacity"
+                />
               </div>
             </div>
           </div>

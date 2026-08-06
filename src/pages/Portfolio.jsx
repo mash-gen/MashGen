@@ -9,20 +9,20 @@ const Portfolio = () => {
 
   const categories = [
     { id: 'all', name: 'All Projects' },
-    { id: 'web', name: 'Web Development' },
-    { id: 'mobile', name: 'Mobile Apps' },
-    { id: 'ecommerce', name: 'E-commerce' },
-    { id: 'design', name: 'UI/UX Design' }
+    { id: 'ai', name: 'AI / ML' },
+    { id: 'automation', name: 'AI Automation' },
+    { id: 'data', name: 'Datasets & Training' },
+    { id: 'product', name: 'Web & Apps' }
   ]
 
   const projects = [
     {
       id: 1,
-      title: 'TechStart Website',
-      category: 'web',
-      description: 'Modern responsive website for a technology startup',
-      image: '🌐',
-      technologies: ['React', 'Node.js', 'MongoDB'],
+      title: 'Support Copilot Stack',
+      category: 'automation',
+      description: 'AI customer-support automation with ticket triage and reply suggestions',
+      image: '💬',
+      technologies: ['LLMs', 'RAG', 'Node.js'],
       client: 'TechStart Inc.',
       year: '2024',
       link: '#',
@@ -30,11 +30,11 @@ const Portfolio = () => {
     },
     {
       id: 2,
-      title: 'HealthPlus Mobile App',
-      category: 'mobile',
-      description: 'Healthcare mobile application for patient management',
-      image: '📱',
-      technologies: ['React Native', 'Firebase', 'Redux'],
+      title: 'Clinical Insight Model',
+      category: 'ai',
+      description: 'Custom ML model for patient risk signals with mobile clinician app',
+      image: '🧠',
+      technologies: ['PyTorch', 'React Native', 'Firebase'],
       client: 'HealthPlus Medical',
       year: '2024',
       link: '#',
@@ -42,11 +42,11 @@ const Portfolio = () => {
     },
     {
       id: 3,
-      title: 'RetailCorp E-store',
-      category: 'ecommerce',
-      description: 'Full-featured e-commerce platform with payment integration',
-      image: '🛒',
-      technologies: ['Shopify', 'React', 'Stripe'],
+      title: 'Retail SEO & Email Autopilot',
+      category: 'automation',
+      description: 'AI-driven SEO content and email marketing automation for retail',
+      image: '📈',
+      technologies: ['LLM Agents', 'Make', 'GA4'],
       client: 'RetailCorp',
       year: '2023',
       link: '#',
@@ -54,11 +54,11 @@ const Portfolio = () => {
     },
     {
       id: 4,
-      title: 'FinanceApp Dashboard',
-      category: 'design',
-      description: 'Clean and intuitive dashboard design for financial application',
-      image: '📊',
-      technologies: ['Figma', 'Adobe XD', 'Principle'],
+      title: 'Domain LLM Dataset Pack',
+      category: 'data',
+      description: 'Hands-on instruction & chat datasets for finance LLM fine-tuning',
+      image: '📚',
+      technologies: ['JSONL', 'Annotation QA', 'Privacy Filters'],
       client: 'FinanceApp Ltd.',
       year: '2024',
       link: '#',
@@ -66,11 +66,11 @@ const Portfolio = () => {
     },
     {
       id: 5,
-      title: 'EduLearn Platform',
-      category: 'web',
-      description: 'Online learning platform with video streaming and assessments',
-      image: '📚',
-      technologies: ['Vue.js', 'Laravel', 'MySQL'],
+      title: 'EduLearn AI Tutor',
+      category: 'ai',
+      description: 'Fine-tuned tutoring model with web learning platform integration',
+      image: '🎓',
+      technologies: ['Hugging Face', 'React', 'PostgreSQL'],
       client: 'EduLearn Academy',
       year: '2023',
       link: '#',
@@ -78,11 +78,11 @@ const Portfolio = () => {
     },
     {
       id: 6,
-      title: 'FoodDelivery App',
-      category: 'mobile',
-      description: 'Food delivery mobile app with real-time tracking',
-      image: '🍕',
-      technologies: ['Flutter', 'Node.js', 'MongoDB'],
+      title: 'Delivery Ops App',
+      category: 'product',
+      description: 'Cross-platform delivery app with AI route and ETA assistance',
+      image: '📱',
+      technologies: ['Flutter', 'Node.js', 'Maps AI'],
       client: 'QuickEats',
       year: '2024',
       link: '#',
@@ -90,11 +90,11 @@ const Portfolio = () => {
     },
     {
       id: 7,
-      title: 'FashionBrand Store',
-      category: 'ecommerce',
-      description: 'Luxury fashion e-commerce with AR try-on feature',
-      image: '👗',
-      technologies: ['Next.js', 'Stripe', 'AR.js'],
+      title: 'Brand Content Engine',
+      category: 'automation',
+      description: 'Digital marketing automation for product copy, ads, and SEO briefs',
+      image: '✍️',
+      technologies: ['GPT APIs', 'CMS Hooks', 'Analytics'],
       client: 'LuxeFashion',
       year: '2023',
       link: '#',
@@ -102,11 +102,11 @@ const Portfolio = () => {
     },
     {
       id: 8,
-      title: 'CorporateHub Intranet',
-      category: 'web',
-      description: 'Internal communication platform for large corporation',
+      title: 'Enterprise Knowledge RAG',
+      category: 'ai',
+      description: 'Internal knowledge assistant trained on corporate docs and tickets',
       image: '🏢',
-      technologies: ['Angular', 'ASP.NET', 'SQL Server'],
+      technologies: ['Vector DB', 'LangChain', 'Azure'],
       client: 'MegaCorp Industries',
       year: '2024',
       link: '#',
@@ -114,11 +114,11 @@ const Portfolio = () => {
     },
     {
       id: 9,
-      title: 'TravelApp UI Kit',
-      category: 'design',
-      description: 'Complete UI kit for travel and booking applications',
+      title: 'Travel NLP Dataset',
+      category: 'data',
+      description: 'Multilingual booking intent dataset for travel LLM training',
       image: '✈️',
-      technologies: ['Sketch', 'InVision', 'Zeplin'],
+      technologies: ['Label Studio', 'Parquet', 'QA Pipelines'],
       client: 'WanderLust Travel',
       year: '2023',
       link: '#',
@@ -131,9 +131,9 @@ const Portfolio = () => {
     : projects.filter(project => project.category === activeFilter)
 
   const stats = [
-    { number: '150+', label: 'Projects Completed' },
+    { number: '150+', label: 'AI & Digital Projects' },
     { number: '50+', label: 'Happy Clients' },
-    { number: '15+', label: 'Awards Won' },
+    { number: '40+', label: 'Models & Datasets' },
     { number: '99%', label: 'Client Satisfaction' }
   ]
 
@@ -154,7 +154,7 @@ const Portfolio = () => {
             Our <span className="bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text">Portfolio</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-            Explore our collection of successful projects and see how we've helped businesses transform their digital presence.
+            Selected work across AI/ML systems, automation, LLM datasets, and the web & apps that put intelligence in production.
           </p>
         </div>
       </section>
@@ -259,35 +259,35 @@ const Portfolio = () => {
       <section className="py-20 bg-gradient-to-br from-pink-50 via-rose-50 to-orange-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Creative Process</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Delivery Process</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Every project follows our proven methodology to ensure exceptional results and client satisfaction.
+              From data and models to automation and product launch — a clear path from idea to production AI.
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center group">
               <div className="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 transition-colors">
-                <span className="text-3xl">💡</span>
+                <span className="text-3xl">🔍</span>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Ideation</h3>
-              <p className="text-gray-600">Brainstorming and conceptualizing innovative solutions</p>
+              <h3 className="text-xl font-semibold mb-3">Discover</h3>
+              <p className="text-gray-600">Identify high-ROI AI and automation opportunities</p>
             </div>
             
             <div className="text-center group">
               <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-200 transition-colors">
-                <span className="text-3xl">🎨</span>
+                <span className="text-3xl">🧠</span>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Design</h3>
-              <p className="text-gray-600">Creating beautiful and functional user experiences</p>
+              <h3 className="text-xl font-semibold mb-3">Train</h3>
+              <p className="text-gray-600">Build datasets, train models, and validate quality</p>
             </div>
             
             <div className="text-center group">
               <div className="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-200 transition-colors">
                 <span className="text-3xl">⚙️</span>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Development</h3>
-              <p className="text-gray-600">Building robust and scalable solutions</p>
+              <h3 className="text-xl font-semibold mb-3">Automate</h3>
+              <p className="text-gray-600">Wire AI into support, SEO, marketing, and apps</p>
             </div>
             
             <div className="text-center group">
@@ -295,7 +295,7 @@ const Portfolio = () => {
                 <span className="text-3xl">🚀</span>
               </div>
               <h3 className="text-xl font-semibold mb-3">Launch</h3>
-              <p className="text-gray-600">Deploying and optimizing for maximum impact</p>
+              <p className="text-gray-600">Ship, monitor, and continuously improve in production</p>
             </div>
           </div>
         </div>
@@ -318,7 +318,7 @@ const Portfolio = () => {
                   <span key={i} className="text-yellow-400 text-xl">★</span>
                 ))}
               </div>
-              <p className="text-gray-300 mb-6 italic">"MashGen delivered exactly what we needed - a modern, fast website that perfectly represents our brand."</p>
+              <p className="text-gray-300 mb-6 italic">"MashGen delivered an AI support stack that finally let us scale without drowning in tickets."</p>
               <div>
                 <div className="font-semibold">Jennifer Smith</div>
                 <div className="text-blue-400 text-sm">CEO, TechStart Inc.</div>
@@ -331,7 +331,7 @@ const Portfolio = () => {
                   <span key={i} className="text-yellow-400 text-xl">★</span>
                 ))}
               </div>
-              <p className="text-gray-300 mb-6 italic">"The mobile app they created has been a game-changer for our business. User engagement increased by 400%."</p>
+              <p className="text-gray-300 mb-6 italic">"They trained our clinical model and shipped the app — clinician engagement jumped dramatically."</p>
               <div>
                 <div className="font-semibold">Dr. Sarah Wilson</div>
                 <div className="text-blue-400 text-sm">Founder, HealthPlus Medical</div>
@@ -344,7 +344,7 @@ const Portfolio = () => {
                   <span key={i} className="text-yellow-400 text-xl">★</span>
                 ))}
               </div>
-              <p className="text-gray-300 mb-6 italic">"Professional, reliable, and incredibly talented. They exceeded our expectations in every way."</p>
+              <p className="text-gray-300 mb-6 italic">"Their LLM dataset and marketing automation cleaned up SEO and email in one quarter."</p>
               <div>
                 <div className="font-semibold">Mark Johnson</div>
                 <div className="text-blue-400 text-sm">Director, RetailCorp</div>

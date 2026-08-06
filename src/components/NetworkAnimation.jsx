@@ -56,9 +56,9 @@ const NetworkAnimation = () => {
     const render = () => {
       // Clear canvas with gradient background
       const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height)
-      gradient.addColorStop(0, '#0a1929')
-      gradient.addColorStop(0.5, '#1a2332')
-      gradient.addColorStop(1, '#0f1419')
+      gradient.addColorStop(0, '#020617')
+      gradient.addColorStop(0.5, '#07182b')
+      gradient.addColorStop(1, '#0f172a')
       ctx.fillStyle = gradient
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
@@ -79,7 +79,7 @@ const NetworkAnimation = () => {
             ctx.beginPath()
             ctx.moveTo(nodes[i].x, nodes[i].y)
             ctx.lineTo(nodes[j].x, nodes[j].y)
-            ctx.strokeStyle = `rgba(255, 0, 0, ${opacity})`
+            ctx.strokeStyle = `rgba(34, 211, 238, ${opacity * 0.72})`
             ctx.lineWidth = 1
             ctx.stroke()
           }
@@ -92,14 +92,14 @@ const NetworkAnimation = () => {
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
         
         // Glow effect
-        ctx.shadowColor = '#ff0000'
-        ctx.shadowBlur = 6
-        ctx.fillStyle = '#ff0000'
+        ctx.shadowColor = '#22d3ee'
+        ctx.shadowBlur = 10
+        ctx.fillStyle = '#67e8f9'
         ctx.fill()
         
         // Border
         ctx.shadowBlur = 0
-        ctx.strokeStyle = '#cc0000'
+        ctx.strokeStyle = '#0891b2'
         ctx.lineWidth = 1
         ctx.stroke()
       })

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Drawer from '@mui/material/Drawer'
 import List from '@mui/material/List'
@@ -8,30 +8,48 @@ import ListItemText from '@mui/material/ListItemText'
 import IconButton from '@mui/material/IconButton'
 import MenuIcon from '@mui/icons-material/Menu'
 import CloseIcon from '@mui/icons-material/Close'
+import ScrollProgress from './ScrollProgress'
+
+const SHOW_FOOTER_SOCIALS = false
 
 const Layout = ({ children }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+  const [theme, setTheme] = useState(() => window.localStorage.getItem('mashgen-theme') || 'dark')
   const location = useLocation()
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem('mashgen-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((current) => current === 'dark' ? 'light' : 'dark')
+  }
 
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
-    { name: 'Portfolio', href: '/portfolio' },
+    // { name: 'Portfolio', href: '/portfolio' }, // hidden for now — re-enable later
     { name: 'Contact Us', href: '/contact' },
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="site-shell min-h-screen bg-slate-950 transition-colors duration-500">
+      <ScrollProgress />
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-md shadow-xl sticky top-0 z-50 border-b border-gray-100">
+      <header className="site-header bg-slate-950/85 backdrop-blur-xl shadow-[0_10px_40px_rgba(2,6,23,0.4)] sticky top-0 z-50 border-b border-cyan-400/15 transition-colors duration-500">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 lg:h-20">
             {/* Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="group flex items-center space-x-2">
-                <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 border border-cyan-400/30">
-                  <span className="text-white font-bold text-lg lg:text-xl">M</span>
+                <div className="relative w-10 h-10 lg:w-12 lg:h-12 transform group-hover:scale-105 transition-transform duration-300">
+                  <img
+                    src="/mashgen-mark-v2.png"
+                    alt="MashGen"
+                    className="w-full h-full object-contain drop-shadow-[0_0_12px_rgba(34,211,238,0.3)]"
+                  />
                 </div>
                 <span className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-transparent bg-clip-text">
                   MashGen
@@ -40,16 +58,18 @@ const Layout = ({ children }) => {
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-center space-x-1 lg:space-x-2">
+            <div className="hidden md:flex items-center gap-2 lg:gap-3">
+              <div className="ml-6 flex items-center space-x-1 lg:space-x-2">
                 {navigation.map((item) => (
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`relative px-4 lg:px-6 py-2 lg:py-3 rounded-xl text-sm lg:text-base font-semibold transition-all duration-300 group ${
+                    className={`relative px-4 lg:px-6 py-2 lg:py-3 rounded-xl text-sm lg:text-base font-semibold transition-all duration-300 group overflow-hidden ${
                       location.pathname === item.href
                         ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg'
-                        : 'text-gray-700 hover:text-cyan-600 hover:bg-cyan-50'
+                        : item.name === 'Contact Us'
+                          ? 'border border-cyan-400/40 bg-cyan-400/10 text-cyan-300 hover:-translate-y-0.5 hover:bg-cyan-500 hover:text-white hover:shadow-lg hover:shadow-cyan-500/20'
+                          : 'text-slate-300 hover:-translate-y-0.5 hover:text-cyan-300 hover:bg-cyan-400/10'
                     }`}
                   >
                     <span className="relative z-10">{item.name}</span>
@@ -59,13 +79,46 @@ const Layout = ({ children }) => {
                   </Link>
                 ))}
               </div>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="theme-toggle flex items-center gap-2 rounded-xl border-2 border-cyan-400/50 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 px-4 py-2.5 text-sm font-bold text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300 hover:from-cyan-500/30 hover:to-blue-600/30 hover:text-white"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="4" strokeWidth="2" />
+                      <path strokeLinecap="round" strokeWidth="2" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                    </svg>
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                    <span>Dark</span>
+                  </>
+                )}
+              </button>
             </div>
 
-            {/* Mobile menu button */}
-            <div className="md:hidden">
+            {/* Mobile controls */}
+            <div className="md:hidden flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="theme-toggle flex items-center gap-1.5 rounded-xl border-2 border-cyan-400/50 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 px-3 py-2 text-xs font-bold text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.25)]"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              >
+                {theme === 'dark' ? '☀ Light' : '☾ Dark'}
+              </button>
               <IconButton
                 onClick={() => setIsDrawerOpen(true)}
-                sx={{ color: '#0891b2' }}
+                sx={{ color: '#22d3ee' }}
               >
                 <MenuIcon />
               </IconButton>
@@ -82,17 +135,23 @@ const Layout = ({ children }) => {
           sx={{
             '& .MuiDrawer-paper': {
               width: 280,
-              background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%)',
-              borderRight: '1px solid rgba(6, 182, 212, 0.2)',
+              background: theme === 'dark'
+                ? 'linear-gradient(135deg, #020617 0%, #071426 50%, #111339 100%)'
+                : 'linear-gradient(135deg, #effcff 0%, #eef4ff 52%, #f4efff 100%)',
+              borderRight: '1px solid rgba(34, 211, 238, 0.2)',
             }
           }}
         >
           {/* Drawer Header */}
-          <div className="p-4 border-b border-cyan-200/50 bg-white/50 backdrop-blur-sm">
+          <div className="p-4 border-b border-cyan-400/15 bg-slate-950/50 backdrop-blur-sm">
             <div className="flex items-center justify-between">
               <Link to="/" onClick={() => setIsDrawerOpen(false)} className="flex items-center space-x-2">
-                <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">M</span>
+                <div className="relative w-12 h-12">
+                  <img
+                    src="/mashgen-mark-v2.png"
+                    alt="MashGen"
+                    className="w-full h-full object-contain drop-shadow-[0_0_12px_rgba(34,211,238,0.3)]"
+                  />
                 </div>
                 <span className="text-2xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-transparent bg-clip-text">
                   MashGen
@@ -117,14 +176,16 @@ const Layout = ({ children }) => {
                     background: location.pathname === item.href 
                       ? 'linear-gradient(135deg, #06b6d4 0%, #0284c7 100%)'
                       : 'transparent',
-                    color: location.pathname === item.href ? '#fff' : '#374151',
+                    color: location.pathname === item.href
+                      ? '#fff'
+                      : theme === 'dark' ? '#cbd5e1' : '#334155',
                     fontWeight: 600,
                     py: 1.5,
                     px: 2.5,
                     '&:hover': {
                       background: location.pathname === item.href
                         ? 'linear-gradient(135deg, #0891b2 0%, #0369a1 100%)'
-                        : 'rgba(6, 182, 212, 0.1)',
+                        : 'rgba(6, 182, 212, 0.12)',
                       color: location.pathname === item.href ? '#fff' : '#06b6d4',
                       transform: 'translateX(8px)',
                     },
@@ -144,9 +205,9 @@ const Layout = ({ children }) => {
           </List>
 
           {/* Drawer Footer */}
-          <div className="mt-auto p-4 border-t border-cyan-200/50">
-            <p className="text-sm text-gray-600 text-center">
-              © 2024 MashGen
+          <div className="mt-auto p-4 border-t border-cyan-400/15">
+            <p className="text-sm text-slate-400 text-center">
+              © 2026 MashGen
             </p>
           </div>
         </Drawer>
@@ -163,10 +224,23 @@ const Layout = ({ children }) => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Company Info */}
             <div className="col-span-1 md:col-span-2">
-              <h3 className="text-2xl font-bold text-blue-400 mb-4">MashGen</h3>
+              <Link to="/" className="inline-block mb-5">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/mashgen-mark-v2.png"
+                    alt="MashGen"
+                    className="h-16 w-16 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,0.25)]"
+                  />
+                  <span className="text-3xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 text-transparent bg-clip-text">
+                    MashGen
+                  </span>
+                </div>
+              </Link>
               <p className="text-gray-300 mb-4">
-                Innovative solutions for modern businesses. We help companies transform their digital presence and achieve their goals through cutting-edge technology and creative design.
+                AI/ML projects, intelligent automation (Call AI Agents, support, SEO, digital & email marketing), model training, LLM datasets, and web & app development — built for real business outcomes.
               </p>
+              {/* Set SHOW_FOOTER_SOCIALS to true to restore these links later. */}
+              {SHOW_FOOTER_SOCIALS && (
               <div className="flex space-x-4">
                 <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
                   <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
@@ -184,6 +258,7 @@ const Layout = ({ children }) => {
                   </svg>
                 </a>
               </div>
+              )}
             </div>
 
             {/* Quick Links */}
@@ -204,15 +279,15 @@ const Layout = ({ children }) => {
             <div>
               <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
               <div className="space-y-2 text-gray-300">
-                <p>📧 info@mashgen.com</p>
-                <p>📞 +1 (555) 123-4567</p>
-                <p>📍 123 Business Ave, Tech City, TC 12345</p>
+                <p>📧 mashgen4315@gmail.com</p>
+                <p>📞 +971-586871537</p>
+                <p>📍 672J+W42 - Zaa'beel Second - Za'abeel - Dubai - United Arab Emirates</p>
               </div>
             </div>
           </div>
 
           <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
-            <p>&copy; 2024 MashGen. All rights reserved.</p>
+            <p>&copy; 2026 MashGen. All rights reserved.</p>
           </div>
         </div>
       </footer>

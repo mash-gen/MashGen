@@ -2,6 +2,17 @@ import { useState } from 'react'
 import NetworkAnimation from '../components/NetworkAnimation'
 import useScrollAnimation from '../hooks/useScrollAnimation'
 
+const SHOW_OFFICE_HOURS_AND_SOCIAL = false
+const SHOW_OFFICE_MAP = true
+
+const OFFICE_EMAIL = 'mashgen4315@gmail.com'
+const OFFICE_PHONE = '+971-586871537'
+const OFFICE_ADDRESS_LINE = "672J+W42 - Zaa'beel Second - Za'abeel"
+const OFFICE_ADDRESS_CITY = 'Dubai - United Arab Emirates'
+const OFFICE_ADDRESS_FULL = `${OFFICE_ADDRESS_LINE} - ${OFFICE_ADDRESS_CITY}`
+const OFFICE_MAP_EMBED = "https://maps.google.com/maps?q=672J%2BW42%20Zaa'beel%20Second%20Za'abeel%20Dubai%20United%20Arab%20Emirates&z=16&output=embed"
+const OFFICE_MAP_DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=672J%2BW42+Zaa'beel+Second+Za'abeel+Dubai+United+Arab+Emirates"
+
 const Contact = () => {
   useScrollAnimation()
   const [formData, setFormData] = useState({
@@ -46,23 +57,23 @@ const Contact = () => {
     {
       icon: '📧',
       title: 'Email Us',
-      details: 'info@mashgen.com',
-      subDetails: 'support@mashgen.com',
+      details: OFFICE_EMAIL,
+      subDetails: 'We reply within 24 hours',
       color: 'from-cyan-500 to-blue-600'
     },
     {
       icon: '📞',
       title: 'Call Us',
-      details: '+1 (555) 123-4567',
-      subDetails: 'Mon-Fri 9AM-6PM EST',
+      details: OFFICE_PHONE,
+      subDetails: 'Available during business hours',
       color: 'from-blue-600 to-cyan-500'
     },
     {
       icon: '📍',
       title: 'Visit Us',
-      details: '123 Business Avenue',
-      subDetails: 'Tech City, TC 12345',
-      color: 'from-yellow-400 to-red-500'
+      details: OFFICE_ADDRESS_LINE,
+      subDetails: OFFICE_ADDRESS_CITY,
+      color: 'from-violet-500 to-indigo-600'
     },
     {
       icon: '💬',
@@ -74,12 +85,12 @@ const Contact = () => {
   ]
 
   const services = [
+    'AI / ML Projects',
+    'AI Automation (Call AI Agents, Support, SEO, Marketing)',
+    'Model Build & Train',
+    'LLM Training Datasets',
     'Web Development',
-    'Mobile App Development',
-    'UI/UX Design',
-    'E-commerce Solutions',
-    'Cloud Solutions',
-    'Digital Marketing',
+    'App Development',
     'Other'
   ]
 
@@ -94,20 +105,20 @@ const Contact = () => {
 
   const faqs = [
     {
-      question: 'How long does a typical project take?',
-      answer: 'Project timelines vary depending on complexity. Simple websites take 2-4 weeks, while complex applications can take 3-6 months. We provide detailed timelines during our initial consultation.'
+      question: 'What kinds of AI projects do you take on?',
+      answer: 'Custom ML systems, LLM fine-tuning, RAG assistants, Call AI Agents, AI customer support, SEO and marketing automation, email workflows, and the web/apps that productize them.'
     },
     {
-      question: 'Do you provide ongoing support and maintenance?',
-      answer: 'Yes, we offer comprehensive support and maintenance packages to ensure your solution continues to perform optimally after launch.'
+      question: 'Do you provide datasets for LLM training?',
+      answer: 'Yes. We collect, clean, label, and package hands-on datasets — including instruction/chat formats — ready for training or fine-tuning your models.'
     },
     {
-      question: 'Can you work with our existing team?',
-      answer: 'Absolutely! We\'re experienced in collaborating with in-house teams and can adapt to your preferred workflow and communication methods.'
+      question: 'Can you automate support and marketing for us?',
+      answer: 'Absolutely. We design AI automation for Call AI Agents, customer support, SEO, digital marketing, email campaigns, and other operational workflows.'
     },
     {
-      question: 'What technologies do you specialize in?',
-      answer: 'We specialize in modern technologies including React, Node.js, React Native, Flutter, and cloud platforms like AWS and Google Cloud.'
+      question: 'Do you also build the product around the model?',
+      answer: 'Yes. We develop web and mobile apps, APIs, and dashboards so your AI and automations are usable by customers and internal teams.'
     }
   ]
 
@@ -128,13 +139,13 @@ const Contact = () => {
             Get In <span className="bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text">Touch</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-            Ready to transform your business with innovative digital solutions? Let's discuss your project and create something amazing together.
+            Ready to automate with Call AI Agents, train a model, prepare LLM datasets, or ship a web/app product? Let's talk about your project.
           </p>
         </div>
       </section>
 
       {/* Contact Info Cards */}
-      <section className="py-20 bg-gradient-to-br from-cyan-50 via-blue-50 to-indigo-50">
+      <section className="dark-brand-section ambient-section py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div className="inline-block mb-4">
@@ -152,7 +163,7 @@ const Contact = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {contactInfo.map((info, index) => (
-              <div key={index} className="scroll-animate bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300" data-animation={index % 2 === 0 ? 'slide-left' : 'slide-right'} style={{animationDelay: `${index * 0.1}s`}}>
+              <div key={index} className="premium-card scroll-animate bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:shadow-cyan-500/10 transform hover:-translate-y-2 transition-all duration-300 border border-white" data-animation={index % 2 === 0 ? 'slide-left' : 'slide-right'} style={{animationDelay: `${index * 0.1}s`}}>
                 <div className={`bg-gradient-to-br ${info.color} p-6 text-white text-center`}>
                   <div className="text-4xl mb-3">{info.icon}</div>
                   <h3 className="text-xl font-bold">{info.title}</h3>
@@ -168,7 +179,7 @@ const Contact = () => {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="py-20 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+      <section className="dark-brand-section ambient-section py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
@@ -299,9 +310,16 @@ const Contact = () => {
             {/* Additional Info */}
             <div className="space-y-8">
               {/* Why Choose Us */}
-              <div className="bg-gradient-to-br from-blue-50 to-purple-50 p-8 rounded-2xl border border-blue-100">
+              <div className="bg-gradient-to-br from-slate-900 to-blue-950 p-8 rounded-2xl border border-cyan-400/15">
                 <h3 className="text-2xl font-bold text-gray-900 mb-6">Why Choose MashGen?</h3>
                 <div className="space-y-4">
+                  <div className="flex items-start">
+                    <div className="text-2xl mr-4">🤖</div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900">AI Expertise</h4>
+                      <p className="text-gray-600 text-sm">Models, datasets, and automation built for production</p>
+                    </div>
+                  </div>
                   <div className="flex items-start">
                     <div className="text-2xl mr-4">⚡</div>
                     <div>
@@ -313,26 +331,22 @@ const Contact = () => {
                     <div className="text-2xl mr-4">🎯</div>
                     <div>
                       <h4 className="font-semibold text-gray-900">Tailored Solutions</h4>
-                      <p className="text-gray-600 text-sm">Custom solutions designed for your specific needs</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start">
-                    <div className="text-2xl mr-4">🏆</div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Proven Track Record</h4>
-                      <p className="text-gray-600 text-sm">150+ successful projects and counting</p>
+                      <p className="text-gray-600 text-sm">Scoped to your data, workflows, and ROI goals</p>
                     </div>
                   </div>
                   <div className="flex items-start">
                     <div className="text-2xl mr-4">🤝</div>
                     <div>
                       <h4 className="font-semibold text-gray-900">Long-term Partnership</h4>
-                      <p className="text-gray-600 text-sm">Ongoing support and maintenance included</p>
+                      <p className="text-gray-600 text-sm">Retraining, monitoring, and product iteration included</p>
                     </div>
                   </div>
                 </div>
               </div>
 
+              {/* Set SHOW_OFFICE_HOURS_AND_SOCIAL to true to restore later. */}
+              {SHOW_OFFICE_HOURS_AND_SOCIAL && (
+                <>
               {/* Office Hours */}
               <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
                 <h3 className="text-2xl font-bold text-gray-900 mb-6">Office Hours</h3>
@@ -352,7 +366,7 @@ const Contact = () => {
                   <div className="border-t pt-3 mt-4">
                     <p className="text-sm text-blue-600">
                       📧 Email support available 24/7<br/>
-                      🚨 Emergency support: +1 (555) 123-HELP
+                      🚨 Emergency support: +971-586871537
                     </p>
                   </div>
                 </div>
@@ -385,13 +399,15 @@ const Contact = () => {
                   </a>
                 </div>
               </div>
+                </>
+              )}
             </div>
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-gradient-to-br from-cyan-50 via-blue-50 to-indigo-50">
+      <section className="dark-brand-section ambient-section py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
@@ -402,7 +418,7 @@ const Contact = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {faqs.map((faq, index) => (
-              <div key={index} className="bg-white p-6 rounded-xl shadow-lg">
+              <div key={index} className="premium-card bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-lg hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 border border-white transition-all duration-300">
                 <h3 className="text-lg font-semibold text-gray-900 mb-3">{faq.question}</h3>
                 <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
               </div>
@@ -411,18 +427,19 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="py-20 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+      {/* Office map */}
+      {SHOW_OFFICE_MAP && (
+      <section className="dark-brand-section py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Find Our Office</h2>
-            <p className="text-xl text-gray-600">Located in the heart of Tech City</p>
+            <p className="text-xl text-gray-600">Located in Za'abeel, Dubai</p>
           </div>
           
           <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden h-96 shadow-xl border border-gray-300">
             {/* Embedded Google Maps */}
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.30596073366!2d-74.25986548248684!3d40.69714941932609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+              src={OFFICE_MAP_EMBED}
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -437,9 +454,9 @@ const Contact = () => {
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
               <div className="text-center">
                 <h3 className="text-xl font-bold text-white mb-1">MashGen Office</h3>
-                <p className="text-gray-200 text-sm mb-3">123 Business Avenue, Tech City, TC 12345</p>
+                <p className="text-gray-200 text-sm mb-3">{OFFICE_ADDRESS_FULL}</p>
                 <a 
-                  href="https://www.google.com/maps/search/?api=1&query=123+Business+Avenue+Tech+City" 
+                  href={OFFICE_MAP_DIRECTIONS}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors shadow-lg text-sm font-semibold"
@@ -451,6 +468,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
+      )}
     </div>
   )
 }

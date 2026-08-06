@@ -5,61 +5,85 @@ import { motion } from 'framer-motion'
 const About = () => {
   const team = [
     {
-      name: 'Sarah Johnson',
-      role: 'CEO & Founder',
-      image: '👩‍💼',
-      description: 'Visionary leader with 10+ years of experience in digital transformation and business strategy.'
+      name: 'Mahad Ahmed',
+      role: 'CEO',
+      focus: 'Vision & Strategy',
+      initials: 'MA',
+      gradient: 'from-cyan-400 via-blue-500 to-indigo-600',
+      description: 'Leads MashGen’s vision and AI strategy — helping businesses adopt ML, automation, and data-driven products at scale.'
     },
     {
-      name: 'Michael Chen',
-      role: 'CTO',
-      image: '👨‍💻',
-      description: 'Technology expert specializing in full-stack development and cloud architecture.'
+      name: 'Ubaid ul Hassan',
+      role: 'CFO',
+      focus: 'Finance & Growth',
+      initials: 'UH',
+      gradient: 'from-blue-400 via-cyan-500 to-indigo-600',
+      description: 'Owns financial strategy, planning, and growth operations so MashGen can scale sustainably with every engagement.'
     },
     {
-      name: 'Emily Rodriguez',
-      role: 'Creative Director',
-      image: '👩‍🎨',
-      description: 'Award-winning designer with expertise in UX/UI design and brand development.'
+      name: 'Ahmad Shahbaz',
+      role: 'AI / ML Lead',
+      focus: 'Models & Training',
+      initials: 'AS',
+      gradient: 'from-violet-400 via-indigo-500 to-blue-500',
+      description: 'Specializes in model architecture, training pipelines, fine-tuning, and production ML systems.'
     },
     {
-      name: 'David Thompson',
-      role: 'Lead Developer',
-      image: '👨‍💻',
-      description: 'Senior developer with expertise in React, Node.js, and modern web technologies.'
+      name: 'Sufiyan Naveed',
+      role: 'AI Automation Lead',
+      focus: 'Agents & Workflows',
+      initials: 'SN',
+      gradient: 'from-cyan-400 via-blue-500 to-violet-600',
+      description: 'Designs AI automation for Call AI Agents, customer support, SEO, digital marketing, and email workflows.'
+    },
+    {
+      name: 'Mahad Iqbal',
+      role: 'Full Stack Web Development Lead',
+      focus: 'Web Platforms',
+      initials: 'MI',
+      gradient: 'from-sky-400 via-blue-500 to-indigo-600',
+      description: 'Builds modern web platforms, AI dashboards, and customer-facing products with scalable full-stack architecture.'
+    },
+    {
+      name: 'Fahad Nasir',
+      role: 'Full Stack App Development Lead',
+      focus: 'Mobile Products',
+      initials: 'FN',
+      gradient: 'from-violet-400 via-blue-500 to-cyan-500',
+      description: 'Delivers iOS and Android apps that ship AI features, automation, and real-time user experiences.'
     }
   ]
 
   const values = [
     {
-      icon: '🎯',
-      title: 'Excellence',
-      description: 'We strive for excellence in every project, delivering solutions that exceed expectations and drive real business results.'
+      icon: '🤖',
+      title: 'AI That Works',
+      description: 'We ship practical AI — models, automations, and datasets that solve real business problems, not demos.'
     },
     {
       icon: '🤝',
-      title: 'Collaboration',
-      description: 'We believe in the power of collaboration, working closely with our clients to understand their unique needs and goals.'
+      title: 'Partnership',
+      description: 'We work beside your team to understand workflows, data, and goals before we automate or train.'
+    },
+    {
+      icon: '📊',
+      title: 'Data Quality',
+      description: 'Great models start with great data. We prioritize clean, labeled, hands-on datasets for LLM and ML training.'
     },
     {
       icon: '🚀',
-      title: 'Innovation',
-      description: 'We stay at the forefront of technology, constantly exploring new tools and methodologies to deliver cutting-edge solutions.'
-    },
-    {
-      icon: '💡',
-      title: 'Creativity',
-      description: 'We approach every challenge with creativity and fresh thinking, finding unique solutions to complex problems.'
+      title: 'End-to-End Delivery',
+      description: 'From model training to web/app launch and marketing automation — we own the full delivery loop.'
     }
   ]
 
   const milestones = [
-    { year: '2019', title: 'Company Founded', description: 'MashGen was established with a vision to transform digital experiences.' },
-    { year: '2020', title: 'First Major Client', description: 'Successfully delivered our first enterprise-level project.' },
-    { year: '2021', title: 'Team Expansion', description: 'Grew our team to 15+ talented professionals.' },
-    { year: '2022', title: 'Award Recognition', description: 'Received "Best Digital Agency" award from Tech Innovation Awards.' },
-    { year: '2023', title: '100+ Projects', description: 'Milestone achievement of completing over 100 successful projects.' },
-    { year: '2024', title: 'Global Expansion', description: 'Expanded operations to serve clients across multiple continents.' }
+    { year: '2019', title: 'Company Founded', description: 'MashGen started with a focus on intelligent software and data-driven products.' },
+    { year: '2020', title: 'First AI Client Work', description: 'Delivered early ML prototypes and automation for growth-stage companies.' },
+    { year: '2021', title: 'Automation Practice', description: 'Expanded into Call AI Agents, AI customer support, SEO, and marketing automation services.' },
+    { year: '2022', title: 'Model Training Desk', description: 'Launched dedicated model build/train and dataset preparation offerings.' },
+    { year: '2023', title: '100+ Projects', description: 'Crossed 100 AI, automation, and digital product engagements.' },
+    { year: '2024', title: 'LLM & Dataset Focus', description: 'Scaled hands-on dataset delivery and LLM fine-tuning for enterprise teams.' }
   ]
 
   return (
@@ -79,36 +103,36 @@ const About = () => {
             About <span className="bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text">MashGen</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-            We are a passionate team of innovators, creators, and problem-solvers dedicated to transforming businesses through cutting-edge digital solutions.
+            We are an AI/ML company building intelligent automation, training models, curating LLM datasets, and shipping web & app products that put AI to work.
           </p>
         </div>
       </section>
 
       {/* Our Story Section */}
-      <section className="py-20 bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50">
+      <section className="dark-brand-section ambient-section py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-4xl font-bold text-gray-900 mb-6">Our Story</h2>
               <div className="space-y-6 text-gray-600 text-lg leading-relaxed">
                 <p>
-                  Founded in 2019, MashGen emerged from a simple yet powerful vision: to bridge the gap between innovative technology and real business needs. What started as a small team of passionate developers has grown into a full-service digital agency.
+                  Founded in 2019, MashGen grew from a clear belief: AI should solve operational problems — not just look impressive in a demo. We started by pairing strong engineering with machine learning, then expanded into full AI automation for Call AI Agents, support, SEO, digital marketing, and email.
                 </p>
                 <p>
-                  Our journey has been marked by continuous learning, adaptation, and growth. We've had the privilege of working with startups, small businesses, and enterprise clients, each project teaching us something new and helping us refine our approach.
+                  Today we help startups and enterprises build and train models, prepare hands-on datasets for LLM training, and ship the web and mobile apps that bring those systems to users. Every engagement is grounded in your data, workflows, and business goals.
                 </p>
                 <p>
-                  Today, we're proud to be a trusted partner for businesses looking to leverage technology for growth, efficiency, and competitive advantage. Our commitment to excellence and innovation continues to drive everything we do.
+                  Whether you need Call AI Agents, an AI customer-support stack, a custom model pipeline, marketing automation, or a complete product build — MashGen is your partner from idea to production.
                 </p>
               </div>
             </div>
             <div className="relative">
               <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl p-8 text-white text-center transform rotate-3 shadow-2xl">
-                <div className="text-6xl mb-4">🏢</div>
-                <h3 className="text-2xl font-bold mb-2">5+ Years</h3>
-                <p className="text-blue-100">of Excellence</p>
+                <div className="text-6xl mb-4">🤖</div>
+                <h3 className="text-xl sm:text-2xl font-bold mb-2 whitespace-nowrap">AI/ML & Automation</h3>
+                <p className="text-blue-100">at the Core</p>
               </div>
-              <div className="absolute -bottom-4 -left-4 bg-yellow-400 rounded-3xl p-6 text-gray-900 text-center transform -rotate-6 shadow-xl">
+              <div className="absolute -bottom-4 -left-4 bg-gradient-to-br from-cyan-400 to-cyan-500 rounded-3xl p-6 text-slate-950 text-center transform -rotate-6 shadow-xl">
                 <div className="text-4xl mb-2">🎯</div>
                 <p className="font-semibold">Mission Driven</p>
               </div>
@@ -118,7 +142,7 @@ const About = () => {
       </section>
 
       {/* Our Values Section */}
-      <section className="py-20 bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50">
+      <section className="dark-brand-section ambient-section py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div className="inline-block mb-4">
@@ -139,7 +163,7 @@ const About = () => {
                 key={index} 
                 animation={index % 2 === 0 ? 'slideLeft' : 'slideRight'} 
                 delay={index * 0.1}
-                className="group bg-white p-8 rounded-xl shadow-lg hover:shadow-xl border border-gray-200 hover:border-cyan-300 transition-all duration-300"
+                className="premium-card group bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-500/10 border border-gray-200 hover:border-cyan-300 transition-all duration-300"
               >
                 <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">{value.icon}</div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-cyan-600 transition-colors duration-300">{value.title}</h3>
@@ -152,39 +176,68 @@ const About = () => {
       </section>
 
       {/* Team Section */}
-      <section className="py-20 bg-gradient-to-br from-green-50 via-teal-50 to-cyan-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-24 bg-slate-950 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-[28rem] h-[28rem] bg-cyan-500/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] bg-blue-600/20 rounded-full blur-3xl"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_45%)]"></div>
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <div className="inline-block mb-4">
-              <span className="bg-gradient-to-r from-cyan-500 to-blue-600 text-transparent bg-clip-text text-sm sm:text-base font-semibold tracking-wide uppercase">
-                Our People
+            <div className="inline-flex items-center gap-2 mb-5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5">
+              <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span className="bg-gradient-to-r from-cyan-300 to-blue-300 text-transparent bg-clip-text text-sm font-semibold tracking-wide uppercase">
+                Leadership Team
               </span>
             </div>
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Meet Our <span className="bg-gradient-to-r from-cyan-500 to-blue-600 text-transparent bg-clip-text">Team</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Meet the people behind{' '}
+              <span className="bg-gradient-to-r from-cyan-300 to-blue-400 text-transparent bg-clip-text">MashGen</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              The talented individuals who make MashGen's success possible.
+            <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+              A hands-on leadership team spanning strategy, finance, AI/ML, automation, web, and app delivery.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {team.map((member, index) => (
               <AnimatedSection
                 key={index}
                 animation="slideUp"
-                delay={index * 0.15}
-                className="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl border border-gray-200 hover:border-cyan-300 transition-all duration-300"
+                delay={index * 0.08}
+                className="group relative"
               >
-                <div className="bg-gradient-to-br from-black via-gray-800 to-cyan-900 p-8 text-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div className="relative z-10">
-                    <div className="text-6xl mb-4">{member.image}</div>
-                    <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
-                    <p className="text-cyan-200">{member.role}</p>
+                <div className={`absolute -inset-[1px] rounded-[1.6rem] bg-gradient-to-br ${member.gradient} opacity-60 blur-[1px] group-hover:opacity-100 transition-opacity duration-500`}></div>
+                <div className="relative h-full rounded-[1.55rem] bg-slate-900/90 backdrop-blur-xl border border-white/10 overflow-hidden shadow-2xl group-hover:-translate-y-2 transition-transform duration-500">
+                  <div className={`h-1.5 w-full bg-gradient-to-r ${member.gradient}`}></div>
+
+                  <div className="p-7 sm:p-8">
+                    <div className="flex items-start justify-between gap-4 mb-6">
+                      <div className={`relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${member.gradient} text-white text-xl font-bold shadow-lg shadow-cyan-500/10`}>
+                        <div className="absolute inset-0 rounded-2xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <span className="relative z-10 tracking-wide">{member.initials}</span>
+                      </div>
+                      <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-cyan-200">
+                        {member.focus}
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors duration-300">
+                      {member.name}
+                    </h3>
+                    <p className={`inline-block mb-4 text-sm font-semibold bg-gradient-to-r ${member.gradient} text-transparent bg-clip-text`}>
+                      {member.role}
+                    </p>
+                    <p className="text-slate-300 text-sm leading-relaxed">
+                      {member.description}
+                    </p>
+
+                    <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                      <span className="text-xs uppercase tracking-[0.2em] text-slate-500">MashGen</span>
+                      <span className={`h-2 w-2 rounded-full bg-gradient-to-r ${member.gradient} group-hover:scale-150 transition-transform duration-300`}></span>
+                    </div>
                   </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-gray-600 text-sm leading-relaxed">{member.description}</p>
                 </div>
               </AnimatedSection>
             ))}
@@ -277,33 +330,33 @@ const About = () => {
       </section>
 
       {/* Mission & Vision Section */}
-      <section className="py-20 bg-gradient-to-br from-cyan-600 via-blue-600 to-blue-700 text-white relative overflow-hidden">
+      <section className="animated-gradient py-20 bg-gradient-to-br from-cyan-600 via-blue-600 to-indigo-700 text-white relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-black/20 to-transparent"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-yellow-400 rounded-full opacity-10 blur-3xl"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-violet-400 rounded-full opacity-10 blur-3xl"></div>
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="text-center lg:text-left">
               <div className="inline-block mb-4">
-                <span className="bg-gradient-to-r from-yellow-400 to-red-500 text-transparent bg-clip-text text-sm font-semibold tracking-wide uppercase">
+                <span className="bg-gradient-to-r from-cyan-200 to-violet-300 text-transparent bg-clip-text text-sm font-semibold tracking-wide uppercase">
                   Our Purpose
                 </span>
               </div>
               <h2 className="text-4xl font-bold mb-6">Our Mission</h2>
               <p className="text-xl text-cyan-100 leading-relaxed">
-                To empower businesses of all sizes with innovative digital solutions that drive growth, enhance efficiency, and create meaningful connections with their customers. We believe technology should be accessible, intuitive, and transformative.
+                To help businesses adopt AI practically — through custom ML projects, intelligent automation across Call AI Agents, support and marketing, reliable model training, high-quality datasets, and the web/apps that make it all usable.
               </p>
             </div>
             <div className="text-center lg:text-left">
               <div className="inline-block mb-4">
-                <span className="bg-gradient-to-r from-yellow-400 to-red-500 text-transparent bg-clip-text text-sm font-semibold tracking-wide uppercase">
+                <span className="bg-gradient-to-r from-cyan-200 to-violet-300 text-transparent bg-clip-text text-sm font-semibold tracking-wide uppercase">
                   Our Future
                 </span>
               </div>
               <h2 className="text-4xl font-bold mb-6">Our Vision</h2>
               <p className="text-xl text-cyan-100 leading-relaxed">
-                To be the leading digital transformation partner that businesses trust to navigate the ever-evolving technological landscape. We envision a future where every business can harness the full potential of digital innovation.
+                To be the partner companies trust when they need AI that ships: models that perform, datasets that train well, automations that save time, and products that scale.
               </p>
             </div>
           </div>
